@@ -40,8 +40,6 @@ Registers a new user
     "user": {
       "id": 6,
       "email": "hi@nullmailer.com",
-      "created_at": "2021-09-03T16:42:30.412Z",
-      "updated_at": "2021-09-03T16:42:30.412Z",
       "display": "Bible Guy",
       "access_level": "standard",
       "default_version": "niv"
@@ -70,8 +68,6 @@ Registers a new user
     "user": {
       "id": 7,
       "email": "heythere@nullmailer.com",
-      "created_at": "2021-09-03T16:44:57.726Z",
-      "updated_at": "2021-09-03T16:44:57.726Z",
       "display": null,
       "access_level": "standard",
       "default_version": "esv"
@@ -101,8 +97,6 @@ Registers a new user
     "user": {
       "id": 8,
       "email": "foundertest@nullmailer.com",
-      "created_at": "2021-09-03T16:52:31.522Z",
-      "updated_at": "2021-09-03T16:52:31.522Z",
       "display": "Founder Test :)",
       "access_level": "founder",
       "default_version": "esv"
@@ -146,8 +140,6 @@ Login an existing user
     "user": {
       "id": 9,
       "email": "already-exists@nullmailer.com",
-      "created_at": "2021-09-03T16:56:29.277Z",
-      "updated_at": "2021-09-03T16:56:29.277Z",
       "display": null,
       "access_level": "standard",
       "default_version": "esv"
