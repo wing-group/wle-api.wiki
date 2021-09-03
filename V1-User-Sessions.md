@@ -1,10 +1,85 @@
-# User Sessions
+# V1 User Sessions
 Documentation for the endpoints pertaining to User Sessions
 
-## V1
-Version 1 of WLE_API
+***
 
-### Register
-#### Endpoint
+## Register
+Registers new Users
+
+### Endpoint
 `POST /v1/register`
 
+### Parameters
+| Parameter                  | Intent                                    | Constraints                                      | Required?    |
+|----------------------------|-------------------------------------------|--------------------------------------------------|--------------|
+| user.email                 | Login info                                | **Unique**<br>Matches email regex                | **Required** |
+| user.password              | Login info                                | Length of 8 to 72 characters (inclusive)         | **Required** |
+| user.password_confirmation | Login info                                | Same as password                                 | **Required** |
+| user.display               | Personal display name                     |                                                  | *Optional*   |
+| user.default_version       | Default bible version for verse retrieval | `"esv"`, `"kjv"`, `"nkjv"`, `"niv"`, or `"nasb"` | *Optional*   |
+
+
+### Examples
+**Ex.1 POST Body**
+```
+{
+  "user": {
+    "email": "standardtest@nullmailer.com",
+    "password": "asdfasdf",
+    "password_confirmation": "asdfasdf",
+    "display": "Bible Guy",
+    "default_version": "niv"
+  }
+}
+```
+**Ex.1 Response**
+```
+{
+  "status": 201,
+  "body": {
+    "logged_in": true,
+    "user": {
+      "id": 6,
+      "email": "hi@nullmailer.com",
+      "created_at": "2021-09-03T16:42:30.412Z",
+      "updated_at": "2021-09-03T16:42:30.412Z",
+      "display": "Bible Guy",
+      "access_level": "standard",
+      "default_version": "niv"
+      }
+  },
+  "message": "Logged in"
+}
+```
+
+**Ex.2 POST Body**
+```
+{
+  "user": {
+    "email": "heythere@nullmailer.com",
+    "password": "asdfasdf",
+    "password_confirmation": "asdfasdf"
+  }
+}
+```
+**Ex.2 Response**
+```
+{
+  "status": 201,
+  "body": {
+    "logged_in": true,
+    "user": {
+      "id": 7,
+      "email": "heythere@nullmailer.com",
+      "created_at": "2021-09-03T16:44:57.726Z",
+      "updated_at": "2021-09-03T16:44:57.726Z",
+      "display": null,
+      "access_level": "standard",
+      "default_version": "esv"
+      }
+  },
+  "message": "Logged in"
+}
+```
+
+***
