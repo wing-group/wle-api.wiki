@@ -4,10 +4,10 @@ Documentation for the endpoints pertaining to User Sessions
 ***
 
 ## Register
-Registers new Users
+Registers a new user
 
 ### Endpoint
-`POST /v1/register`
+`POST [base]/v1/register`
 
 ### Parameters
 | Parameter                  | Intent                                    | Constraints                                      | Required?    |
@@ -17,7 +17,6 @@ Registers new Users
 | user.password_confirmation | Login info                                | Same as password                                 | **Required** |
 | user.display               | Personal display name                     |                                                  | *Optional*   |
 | user.default_version       | Default bible version for verse retrieval | `"esv"`, `"kjv"`, `"nkjv"`, `"niv"`, or `"nasb"` | *Optional*   |
-
 
 ### Examples
 **Ex.1 POST Body**
@@ -48,7 +47,7 @@ Registers new Users
       "default_version": "niv"
       }
   },
-  "message": "Logged in"
+  "message": "Registered"
 }
 ```
 
@@ -78,7 +77,7 @@ Registers new Users
       "default_version": "esv"
       }
   },
-  "message": "Logged in"
+  "message": "Registered"
 }
 ```
 
@@ -109,9 +108,53 @@ Registers new Users
       "default_version": "esv"
     }
   },
-  "message": "Logged in"
+  "message": "Registered"
 }
 ```
 *Notable: `foundertest@nullmailer.com` is on the founder whitelist, so it is registered with founder access*
+
+***
+
+## Login
+Login an existing user
+
+### Endpoint
+`POST [base]/v1/login`
+
+### Parameters
+| Parameter                  | Intent                                    | Constraints                                      | Required?    |
+|----------------------------|-------------------------------------------|--------------------------------------------------|--------------|
+| user.email                 | Login info                                | **Unique**<br>Matches email regex                | **Required** |
+| user.password              | Login info                                | Length of 8 to 72 characters (inclusive)         | **Required** |
+
+### Examples
+**Ex.1 POST Body**
+```
+{
+  "user": {
+    "email": "already-exists@nullmailer.com",
+    "password": "asdfasdf"
+  }
+}
+```
+**Ex.1 Response**
+```
+{
+  "status": 201,
+  "body": {
+    "logged_in": true,
+    "user": {
+      "id": 9,
+      "email": "already-exists@nullmailer.com",
+      "created_at": "2021-09-03T16:56:29.277Z",
+      "updated_at": "2021-09-03T16:56:29.277Z",
+      "display": null,
+      "access_level": "standard",
+      "default_version": "esv"
+    }
+  },
+  "message": "Logged in"
+}
+```
 
 ***
