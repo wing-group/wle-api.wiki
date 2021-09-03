@@ -4,8 +4,9 @@ Endpoint Documentation for WLE_API
 * V1
   * [User Sessions](https://github.com/wing-group/wle-api/wiki/V1-User-Sessions)
     * [Register](https://github.com/wing-group/wle-api/wiki/V1-User-Sessions#register)
+    * Update User (TODO)
     * [Login](https://github.com/wing-group/wle-api/wiki/V1-User-Sessions#login)
-    * Logout
-    * Logged_in
+    * [Logout](https://github.com/wing-group/wle-api/wiki/V1-User-Sessions#logout)
+    * [Logged_in](https://github.com/wing-group/wle-api/wiki/V1-User-Sessions#logged-in)
   * Verse Retrieval
   * Tagging
