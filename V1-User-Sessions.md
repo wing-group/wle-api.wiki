@@ -82,4 +82,36 @@ Registers new Users
 }
 ```
 
+**Ex.3 POST Body**
+```
+{
+  "user": {
+    "email": "foundertest@nullmailer.com",
+    "password": "asdfasdf",
+    "password_confirmation": "asdfasdf",
+    "display": "Founder Test :)"
+  }
+}
+```
+**Ex.3 Response**
+```
+{
+  "status": 201,
+  "body": {
+    "logged_in": true,
+    "user": {
+      "id": 8,
+      "email": "foundertest@nullmailer.com",
+      "created_at": "2021-09-03T16:52:31.522Z",
+      "updated_at": "2021-09-03T16:52:31.522Z",
+      "display": "Founder Test :)",
+      "access_level": "founder",
+      "default_version": "esv"
+    }
+  },
+  "message": "Logged in"
+}
+```
+*Notable: `foundertest@nullmailer.com` is on the founder whitelist, so it is registered with founder access*
+
 ***
