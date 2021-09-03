@@ -23,7 +23,7 @@ Registers a new user
 ```
 {
   "user": {
-    "email": "standardtest@nullmailer.com",
+    "email": "hi@nullmailer.com",
     "password": "asdfasdf",
     "password_confirmation": "asdfasdf",
     "display": "Bible Guy",
