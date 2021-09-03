@@ -157,4 +157,21 @@ Login an existing user
 }
 ```
 
+**Ex.2 POST Body**
+```
+{
+  "user": {
+    "email": "not-registered@nullmailer.com",
+    "password": "asdfasdf"
+  }
+}
+```
+**Ex.2 Response**
+```
+{
+  "status": 401,
+  "message": "Unauthorized"
+}
+```
+
 ***
