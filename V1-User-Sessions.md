@@ -4,7 +4,7 @@ Documentation for the endpoints pertaining to User Sessions
 ***
 
 ## Register
-Registers a new user
+Registers a new user and logs them in. More specifically, this creates and persists a new user according to the provided information, and then it creates a new session for the user which is tied to the client that made the request.
 
 ### Endpoint
 `POST [base]/v1/register`
@@ -105,12 +105,13 @@ Registers a new user
   "message": "Registered"
 }
 ```
-*Notable: `foundertest@nullmailer.com` is on the founder whitelist, so it is registered with founder access*
+*Notable: `foundertest@nullmailer.com` is on the founder whitelist, so it is registered with founder access. *
+
 
 ***
 
 ## Login
-Login an existing user
+Logs in an existing user. More specifically, this creates a session for the provided user which is tied to the client that made the request.
 
 ### Endpoint
 `POST [base]/v1/login`
@@ -167,3 +168,55 @@ Login an existing user
 ```
 
 ***
+
+## Logout
+Logs out the currently logged in user. More specifically, if there is currently a session associated with the client making the request, this deletes that session.
+
+### Endpoint
+`DELETE [base]/v1/logout`
+
+### Example Response
+```
+{
+  "status": 200,
+  "message": "Logged out"
+}
+```
+
+***
+
+## Logged In
+Checks if a user is currently logged in. More specifically, this checks if there an active session associated with the client making the requests.
+
+### Endpoint
+`GET [base]/v1/logged_in`
+
+### Example Responses
+**Ex.1 Response**
+```
+{
+  "status": 200,
+  "body": {
+    "logged_in": true,
+    "user": {
+      "id": 9,
+      "email": "already-exists@nullmailer.com",
+      "display": null,
+      "access_level": "standard",
+      "default_version": "esv"
+    }
+  },
+  "message": "Logged in"
+}
+```
+
+**Ex.2 Response**
+```
+{
+  "status": 200,
+  "body": {
+    "logged_in": false
+  },
+  "message": "Not logged in"
+}
+```
