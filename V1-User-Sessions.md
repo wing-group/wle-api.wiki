@@ -43,8 +43,7 @@ Registers a new user and logs them in. More specifically, this creates and persi
       "access_level": "standard",
       "default_version": "niv"
       }
-  },
-  "message": "Registered"
+  }
 }
 ```
 
@@ -70,8 +69,7 @@ Registers a new user and logs them in. More specifically, this creates and persi
       "access_level": "standard",
       "default_version": "esv"
       }
-  },
-  "message": "Registered"
+  }
 }
 ```
 
@@ -98,8 +96,7 @@ Registers a new user and logs them in. More specifically, this creates and persi
       "access_level": "founder",
       "default_version": "esv"
     }
-  },
-  "message": "Registered"
+  }
 }
 ```
 *Notable: `foundertest@nullmailer.com` is on the founder whitelist, so it is registered with founder access.*
@@ -141,8 +138,7 @@ Logs in an existing user. More specifically, this creates a session for the prov
       "access_level": "standard",
       "default_version": "esv"
     }
-  },
-  "message": "Logged in"
+  }
 }
 ```
 
@@ -174,17 +170,19 @@ Logs out the currently logged in user. More specifically, if there is currently 
 (status: `200`)
 ```
 {
-  "message": "Logged out"
+  "body": {
+    "logged_in": false
+  }
 }
 ```
 
 ***
 
-## Logged In
+## Current User
 Checks if a user is currently logged in. More specifically, this checks if there an active session associated with the client making the requests.
 
 ### Endpoint
-`GET [base]/v1/logged_in`
+`GET [base]/v1/current_user`
 
 ### Example Responses
 **Ex.1 Response** (status: `200`)
@@ -199,17 +197,11 @@ Checks if a user is currently logged in. More specifically, this checks if there
       "access_level": "standard",
       "default_version": "esv"
     }
-  },
-  "message": "Logged in"
+  }
 }
 ```
 
-**Ex.2 Response** (status: `200`)
-```
-{
-  "body": {
-    "logged_in": false
-  },
-  "message": "Not logged in"
-}
-```
+**Ex.2 Response** (status: `204`)
+*No Content*
+
+204 Indicates no content, so only the header is populated. This is the response when there is not a current user for the session.
