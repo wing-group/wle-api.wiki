@@ -202,6 +202,7 @@ Checks if a user is currently logged in. More specifically, this checks if there
 ```
 
 **Ex.2 Response** (status: `204`)
+
 *No Content*
 
 204 Indicates no content, so only the header is populated. This is the response when there is not a current user for the session.
