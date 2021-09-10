@@ -7,6 +7,6 @@ Endpoint Documentation for WLE_API
     * Update User (TODO)
     * [Login](https://github.com/wing-group/wle-api/wiki/V1-User-Sessions#login)
     * [Logout](https://github.com/wing-group/wle-api/wiki/V1-User-Sessions#logout)
-    * [Logged_in](https://github.com/wing-group/wle-api/wiki/V1-User-Sessions#logged-in)
+    * [Current User](https://github.com/wing-group/wle-api/wiki/V1-User-Sessions#current-user)
   * Verse Retrieval
   * Tagging
