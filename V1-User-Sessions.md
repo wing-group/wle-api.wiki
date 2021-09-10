@@ -31,7 +31,7 @@ Registers a new user and logs them in. More specifically, this creates and persi
   }
 }
 ```
-**Ex.1 Response** (status: `201`)
+**Ex.1 Response** *(status: `201`)*
 ```
 {
   "body": {
@@ -57,7 +57,7 @@ Registers a new user and logs them in. More specifically, this creates and persi
   }
 }
 ```
-**Ex.2 Response** (status: `201`)
+**Ex.2 Response** *(status: `201`)*
 ```
 {
   "body": {
@@ -84,7 +84,7 @@ Registers a new user and logs them in. More specifically, this creates and persi
   }
 }
 ```
-**Ex.3 Response** (status: `201`)
+**Ex.3 Response** *(status: `201`)*
 ```
 {
   "body": {
@@ -126,7 +126,7 @@ Logs in an existing user. More specifically, this creates a session for the prov
   }
 }
 ```
-**Ex.1 Response** (status: `201`)
+**Ex.1 Response** *(status: `201`)*
 ```
 {
   "body": {
@@ -151,7 +151,7 @@ Logs in an existing user. More specifically, this creates a session for the prov
   }
 }
 ```
-**Ex.2 Response** (status: `401`)
+**Ex.2 Response** *(status: `401`)*
 ```
 {
   "message": "Unauthorized"
@@ -167,7 +167,7 @@ Logs out the currently logged in user. More specifically, if there is currently 
 `DELETE [base]/v1/logout`
 
 ### Example Response
-(status: `200`)
+*(status: `200`)*
 ```
 {
   "body": {
@@ -185,7 +185,7 @@ Checks if a user is currently logged in. More specifically, this checks if there
 `GET [base]/v1/current_user`
 
 ### Example Responses
-**Ex.1 Response** (status: `200`)
+**Ex.1 Response** *(status: `200`)*
 ```
 {
   "body": {
@@ -201,7 +201,7 @@ Checks if a user is currently logged in. More specifically, this checks if there
 }
 ```
 
-**Ex.2 Response** (status: `204`)
+**Ex.2 Response** *(status: `204`)*
 
 *No Content*
 
