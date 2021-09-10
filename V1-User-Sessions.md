@@ -31,10 +31,9 @@ Registers a new user and logs them in. More specifically, this creates and persi
   }
 }
 ```
-**Ex.1 Response**
+**Ex.1 Response** (status: `201`)
 ```
 {
-  "status": 201,
   "body": {
     "logged_in": true,
     "user": {
@@ -59,10 +58,9 @@ Registers a new user and logs them in. More specifically, this creates and persi
   }
 }
 ```
-**Ex.2 Response**
+**Ex.2 Response** (status: `201`)
 ```
 {
-  "status": 201,
   "body": {
     "logged_in": true,
     "user": {
@@ -88,10 +86,9 @@ Registers a new user and logs them in. More specifically, this creates and persi
   }
 }
 ```
-**Ex.3 Response**
+**Ex.3 Response** (status: `201`)
 ```
 {
-  "status": 201,
   "body": {
     "logged_in": true,
     "user": {
@@ -105,7 +102,7 @@ Registers a new user and logs them in. More specifically, this creates and persi
   "message": "Registered"
 }
 ```
-*Notable: `foundertest@nullmailer.com` is on the founder whitelist, so it is registered with founder access. *
+*Notable: `foundertest@nullmailer.com` is on the founder whitelist, so it is registered with founder access.*
 
 
 ***
@@ -132,10 +129,9 @@ Logs in an existing user. More specifically, this creates a session for the prov
   }
 }
 ```
-**Ex.1 Response**
+**Ex.1 Response** (status: `201`)
 ```
 {
-  "status": 201,
   "body": {
     "logged_in": true,
     "user": {
@@ -159,10 +155,9 @@ Logs in an existing user. More specifically, this creates a session for the prov
   }
 }
 ```
-**Ex.2 Response**
+**Ex.2 Response** (status: `401`)
 ```
 {
-  "status": 401,
   "message": "Unauthorized"
 }
 ```
@@ -176,9 +171,9 @@ Logs out the currently logged in user. More specifically, if there is currently 
 `DELETE [base]/v1/logout`
 
 ### Example Response
+(status: `200`)
 ```
 {
-  "status": 200,
   "message": "Logged out"
 }
 ```
@@ -192,10 +187,9 @@ Checks if a user is currently logged in. More specifically, this checks if there
 `GET [base]/v1/logged_in`
 
 ### Example Responses
-**Ex.1 Response**
+**Ex.1 Response** (status: `200`)
 ```
 {
-  "status": 200,
   "body": {
     "logged_in": true,
     "user": {
@@ -210,10 +204,9 @@ Checks if a user is currently logged in. More specifically, this checks if there
 }
 ```
 
-**Ex.2 Response**
+**Ex.2 Response** (status: `200`)
 ```
 {
-  "status": 200,
   "body": {
     "logged_in": false
   },
